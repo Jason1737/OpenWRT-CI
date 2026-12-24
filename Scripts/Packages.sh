@@ -90,6 +90,9 @@ UPDATE_PACKAGE "mt5700m" "LianXia233/luci-app-mt5700m" "main"
 UPDATE_PACKAGE "netmonitor" "LianXia233/luci-app-netmonitor" "main"
 UPDATE_PACKAGE "qmodem-generic" "LianXia233/luci-app-qmodem-generic" "main"
 
+UPDATE_PACKAGE "bandix" "timsaya/openwrt-bandix" "main"
+UPDATE_PACKAGE "luci-app-bandix" "timsaya/luci-app-bandix" "main"
+
 # Imported packages may still name the retired feed-local Rust helpers.
 # Rewrite those declarations to the current OpenWrt core helpers.
 MIGRATE_RUST_PACKAGE_HELPERS() {
