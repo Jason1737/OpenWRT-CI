@@ -141,6 +141,18 @@ jobs:
         run: |
           find ./ -maxdepth 3 -type f -iregex ".*\(txt\|sh\)$" -exec dos2unix {} \; -exec chmod +x {} \;
 
+      - name: Free Disk Space
+        if: ${{ !inputs.WRT_TEST }}
+        uses: jlumbroso/free-disk-space@main
+        with:
+          tool-cache: false
+          android: true
+          dotnet: true
+          haskell: true
+          large-packages: true
+          docker-images: true
+          swap-storage: true
+
       - name: Restore Build Cache
         id: cache-restore
         if: ${{ !inputs.WRT_TEST }}
@@ -200,17 +212,19 @@ jobs:
 
           make download -j$(nproc)
 
-      - name: Free Disk Space
+      - name: Prepare Disk for Compile
         if: ${{ !inputs.WRT_TEST }}
-        uses: jlumbroso/free-disk-space@main
-        with:
-          tool-cache: false
-          android: true
-          dotnet: true
-          haskell: true
-          large-packages: true
-          docker-images: true
-          swap-storage: true
+        run: |
+          set -e
+          cd ./wrt/
+
+          rm -rf ./tmp/*
+          if command -v ccache >/dev/null 2>&1 && [ -d ./.ccache ]; then
+            CCACHE_DIR="$PWD/.ccache" ccache -M 2G --cleanup
+          fi
+
+          echo "Disk space before compile:"
+          df -h
 
       - name: Compile Firmware
         if: ${{ !inputs.WRT_TEST }}
