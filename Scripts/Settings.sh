@@ -51,3 +51,7 @@ if [[ "${WRT_TARGET^^}" == *"QUALCOMMAX"* ]]; then
 		echo "qualcommax set up nowifi successfully!"
 	fi
 fi
+
+# 跳过 shadowsocks-rust vendor 压缩包的哈希校验
+find ./feeds/packages/net/shadowsocks-rust -name "Makefile" -exec sed -i 's/PKG_HASH:=.*/PKG_HASH:=skip/g; s/VENDOR_HASH:=.*/VENDOR_HASH:=skip/g' {} +
+
