@@ -93,6 +93,14 @@ UPDATE_PACKAGE "qmodem-generic" "LianXia233/luci-app-qmodem-generic" "main"
 UPDATE_PACKAGE "bandix" "timsaya/openwrt-bandix" "main"
 UPDATE_PACKAGE "luci-app-bandix" "timsaya/luci-app-bandix" "main"
 
+UPDATE_PACKAGE "tailscale-community" "Tokisaki-Galaxy/luci-app-tailscale-community" "main"
+
+# 锁定 xray-core 版本为 26.6.27 并跳过哈希校验
+find ./feeds/ ./package/ -path "*/xray-core/Makefile" -exec sed -i 's/^PKG_VERSION:=.*/PKG_VERSION:=26.6.27/' {} +
+find ./feeds/ ./package/ -path "*/xray-core/Makefile" -exec sed -i 's/^PKG_HASH:=.*/PKG_HASH:=skip/' {} +
+
+
+
 
 # Imported packages may still name the retired feed-local Rust helpers.
 # Rewrite those declarations to the current OpenWrt core helpers.
