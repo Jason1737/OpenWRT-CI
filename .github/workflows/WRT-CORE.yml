@@ -286,6 +286,9 @@ jobs:
 
             find ./bin/targets/ -iregex ".*\(buildinfo\|json\|sha256sums\|packages\)$" -exec rm -rf {} +
 
+            # 新增：先把 SDK 压缩包原名移入 upload 目录，避免被下面的固件重命名逻辑截断
+            find ./bin/targets/ -type f -iname "*sdk*.tar.*" -exec mv -f {} ./upload/ \;
+
             for FILE in $(find ./bin/targets/ -type f -iname "*$WRT_TARGET*") ; do
               EXT=$(basename $FILE | cut -d '.' -f 2-)
               NAME=$(basename $FILE | cut -d '.' -f 1 | grep -io "\($WRT_TARGET\).*")
@@ -297,6 +300,7 @@ jobs:
 
             make clean -j$(nproc)
           fi
+
 
       - name: Release Firmware
         uses: softprops/action-gh-release@master
